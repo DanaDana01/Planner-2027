@@ -1,0 +1,1659 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>بلانر 2027 - سنة الانضباط والنمو</title>
+
+  <!-- إعدادات تحويل البلانر إلى تطبيق مستقل (PWA) -->
+  <meta name="theme-color" content="#ec4899" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="بلانر 2027" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23ec4899'/%3E%3Ctext x='64' y='88' font-size='72' text-anchor='middle'%3E%F0%9F%8C%B8%3C/text%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23ec4899'/%3E%3Ctext x='64' y='88' font-size='72' text-anchor='middle'%3E%F0%9F%8C%B8%3C/text%3E%3C/svg%3E" />
+  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22%D8%A8%D9%84%D8%A7%D9%86%D8%B1%202027%22%2C%22short_name%22%3A%22%D8%A8%D9%84%D8%A7%D9%86%D8%B1%202027%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23fff5f8%22%2C%22theme_color%22%3A%22%23ec4899%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20128%20128%27%253E%253Crect%20width%3D%27128%27%20height%3D%27128%27%20rx%3D%2728%27%20fill%3D%27%2523ec4899%27%2F%253E%253Ctext%20x%3D%2764%27%20y%3D%2788%27%20font-size%3D%2772%27%20text-anchor%3D%27middle%27%253E%25F0%259F%258C%25B8%253C%2Ftext%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D" />
+
+  <style>
+    :root {
+      --bg-top: #fff5f8;
+      --bg-bottom: #ffe3ee;
+      --card: rgba(255, 255, 255, 0.92);
+      --card-soft: rgba(253, 242, 248, 0.85);
+      --border: rgba(244, 114, 182, 0.28);
+      --pink: #ec4899;
+      --pink-dark: #9d174d;
+      --pink-soft: #fdf2f8;
+      --text: #1e293b;
+      --muted: #64748b;
+      --ok: #059669;
+      --ok-bg: #ecfdf5;
+      --warn: #d97706;
+      --warn-bg: #fffbeb;
+      --bad: #dc2626;
+      --bad-bg: #fef2f2;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --shadow: 0 8px 24px rgba(236, 72, 153, 0.09);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      font-family: "Cairo", system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    body {
+      padding: 10px 12px 32px;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .card, .glass {
+      background: var(--card);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      min-width: 0;
+      width: 100%;
+    }
+
+    .glass-soft {
+      background: var(--card-soft);
+      border: 1px solid rgba(251, 207, 232, 0.9);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      overflow: hidden;
+      min-width: 0;
+      width: 100%;
+    }
+
+    .sticky-header {
+      position: sticky;
+      top: 6px;
+      z-index: 40;
+      padding: 12px 14px;
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+      overflow: hidden;
+    }
+    .stack > * { min-width: 0; }
+
+    .stack-sm {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+    .stack-sm > * { min-width: 0; }
+
+    .grid2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      min-width: 0;
+    }
+    .grid2 > * {
+      min-width: 0;
+      overflow: hidden;
+    }
+    @media (max-width: 520px) {
+      .grid2.stack-mobile {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--pink-soft);
+      color: var(--pink-dark);
+      border: 1px solid #fbcfe8;
+      white-space: nowrap;
+    }
+    .pill.ok { background: var(--ok-bg); color: var(--ok); border-color: #a7f3d0; }
+    .pill.warn { background: var(--warn-bg); color: var(--warn); border-color: #fde68a; }
+    .pill.bad { background: var(--bad-bg); color: var(--bad); border-color: #fecaca; }
+
+    .badge-points {
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #f43f5e, #ec4899);
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(236, 72, 153, 0.28);
+      white-space: nowrap;
+    }
+
+    .dates {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.55;
+      font-weight: 600;
+    }
+
+    .date-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--pink-soft);
+      padding: 3px 6px;
+      border-radius: 999px;
+      border: 1px solid #fbcfe8;
+    }
+
+    .nav-pills {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 2px 2px 6px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .nav-pills::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--text);
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #f43f5e, #ec4899);
+      color: #fff;
+      border-color: var(--pink);
+      box-shadow: 0 4px 12px rgba(236, 72, 153, 0.25);
+    }
+
+    .btn {
+      border: 1px solid #fbcfe8;
+      background: #fff;
+      color: var(--text);
+      padding: 9px 13px;
+      border-radius: 14px;
+      font-size: 13px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.2s ease;
+      min-height: 40px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary {
+      background: linear-gradient(135deg, #f43f5e, #ec4899);
+      color: #fff;
+      border-color: var(--pink);
+      box-shadow: 0 4px 12px rgba(236, 72, 153, 0.22);
+    }
+    .btn-danger {
+      background: var(--bad-bg);
+      color: var(--bad);
+      border-color: #fecaca;
+      padding: 5px 10px;
+      min-height: 32px;
+      font-size: 12px;
+    }
+    .w-full { width: 100%; }
+
+    .check-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 11px 12px;
+      border-radius: 16px;
+      border: 1px solid #fbcfe8;
+      background: #fff;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      text-align: right;
+      min-height: 46px;
+      transition: all 0.2s ease;
+    }
+    .check-btn.done {
+      background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 100%);
+      border-color: var(--pink);
+      color: var(--pink-dark);
+    }
+    .check-circle {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      border: 2px solid #f9a8d4;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      flex-shrink: 0;
+      background: #fff;
+    }
+    .check-btn.done .check-circle {
+      background: var(--pink);
+      border-color: var(--pink);
+      color: #fff;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="datetime-local"],
+    select,
+    textarea {
+      box-sizing: border-box;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      display: block;
+      -webkit-appearance: none;
+      appearance: none;
+      min-height: 44px;
+      border: 1px solid #fbcfe8;
+      background: #fff;
+      color: var(--text);
+      border-radius: 14px;
+      padding: 9px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      font-family: inherit;
+      text-align: right;
+      outline: none;
+    }
+
+    input[type="datetime-local"] {
+      line-height: 1.4;
+      padding: 8px 12px;
+    }
+
+    input[type="datetime-local"]::-webkit-date-and-time-value {
+      text-align: right;
+      min-height: 1.4em;
+    }
+
+    input[type="text"]:focus,
+    input[type="number"]:focus,
+    input[type="datetime-local"]:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--pink);
+      box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.18);
+    }
+
+    textarea {
+      min-height: 82px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+
+    input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--pink);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      accent-color: var(--pink);
+      cursor: pointer;
+      margin: 6px 0;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 11px;
+      border-radius: 999px;
+      background: #fce7f3;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #f472b6, #ec4899);
+      transition: width 0.3s ease;
+    }
+
+    .ring-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .ring {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      position: relative;
+      background: conic-gradient(var(--pink) calc(var(--pct, 0) * 1%), #fce7f3 0);
+    }
+    .ring-inner {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+      color: var(--pink-dark);
+    }
+
+    .alert-box {
+      background: var(--warn-bg);
+      border: 1px solid #fde68a;
+      color: #92400e;
+      border-radius: 18px;
+      padding: 12px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.6;
+    }
+    .ok-banner {
+      background: var(--ok-bg);
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+      border-radius: 16px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .error-box {
+      display: none;
+      background: var(--bad-bg);
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      border-radius: 16px;
+      padding: 12px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .water-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .water-glass {
+      width: 58px;
+      height: 82px;
+      border: 3px solid #f472b6;
+      border-top: none;
+      border-radius: 0 0 16px 16px;
+      position: relative;
+      overflow: hidden;
+      background: #fff;
+      flex-shrink: 0;
+    }
+    .water-fill {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(180deg, #60a5fa 0%, #3b82f6 100%);
+      transition: height 0.35s ease;
+    }
+
+    .confetti-piece {
+      position: fixed;
+      top: -12px;
+      width: 9px;
+      height: 14px;
+      border-radius: 3px;
+      z-index: 9999;
+      pointer-events: none;
+      animation: fall 1.8s linear forwards;
+    }
+    @keyframes fall {
+      to {
+        transform: translateY(105vh) rotate(540deg);
+        opacity: 0;
+      }
+    }
+
+    .label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div id="errorBox" class="error-box"></div>
+
+    <header class="card sticky-header">
+      <div class="row">
+        <div class="row" style="gap:6px;">
+          <span style="font-size:20px;">🌸</span>
+          <h1 class="title">بلانر 2027</h1>
+          <span class="pill">سنة الانضباط والنمو</span>
+        </div>
+        <div id="pointsBadge" class="badge-points">★ 0 نقطة</div>
+      </div>
+
+      <div class="row" style="margin-top:8px; align-items:center;">
+        <div id="datesLabel" class="dates"></div>
+        <div class="date-nav">
+          <button type="button" id="prevDay" class="btn" style="padding:3px 9px; min-height:32px; border:0; background:transparent;">&lt;</button>
+          <button type="button" id="todayBtn" class="btn" style="padding:3px 10px; min-height:32px; border:0; background:transparent; color:var(--pink-dark);">اليوم</button>
+          <button type="button" id="nextDay" class="btn" style="padding:3px 9px; min-height:32px; border:0; background:transparent;">&gt;</button>
+        </div>
+      </div>
+    </header>
+
+    <nav id="topTabs" class="nav-pills" aria-label="التبويبات"></nav>
+    <main id="appView" class="stack"></main>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'planner_2027_v2_data';
+    const TABS = [
+      { id: 'today', label: 'اليوم', icon: '🏠' },
+      { id: 'health', label: 'صحتي', icon: '💧' },
+      { id: 'money', label: 'فلوسي', icon: '💸' },
+      { id: 'therapy', label: 'العلاج', icon: '🧘‍♀️' },
+      { id: 'goals', label: 'أهدافي', icon: '🎯' },
+      { id: 'journal', label: 'يومياتي', icon: '🎙️' },
+      { id: 'appointments', label: 'المواعيد', icon: '📅' },
+      { id: 'review', label: 'المراجعة', icon: '📊' }
+    ];
+
+    const errorBox = document.getElementById('errorBox');
+    window.onerror = function (msg) {
+      if (errorBox) {
+        errorBox.style.display = 'block';
+        errorBox.textContent = 'تنبيه لطيف: تم منع خطأ من إيقاف البلانر — ' + msg;
+      }
+      return false;
+    };
+
+    function showToast(text) {
+      const el = document.createElement('div');
+      el.textContent = text;
+      el.style.cssText = 'position:fixed;bottom:32px;left:50%;transform:translateX(-50%);background:#1e293b;color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:700;z-index:9999;box-shadow:0 8px 20px rgba(0,0,0,0.2);max-width:90vw;text-align:center;';
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 2600);
+    }
+
+    function launchConfetti() {
+      const colors = ['#ec4899', '#f472b6', '#fbbf24', '#34d399', '#60a5fa', '#a78bfa'];
+      for (let i = 0; i < 28; i++) {
+        const piece = document.createElement('div');
+        piece.className = 'confetti-piece';
+        piece.style.left = Math.random() * 100 + 'vw';
+        piece.style.background = colors[i % colors.length];
+        piece.style.animationDuration = (1.2 + Math.random() * 1.1) + 's';
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 2500);
+      }
+    }
+
+    function defaultState() {
+      return {
+        points: 0,
+        days: {},
+        goals: {
+          bookTitle: '',
+          bookPageRead: 0,
+          bookPageTotal: 100,
+          booksFinished: 0,
+          frToday: 0,
+          frTotal: 0,
+          enToday: 0,
+          enTotal: 0
+        },
+        therapy: { ptCount: 9, otCount: 5 },
+        supplements: [
+          { id: 'vitd', name: 'فيتامين دال 50,000 (يوم 1 كل شهر)', done: false }
+        ],
+        appointments: [
+          { id: 'laser', name: 'ليزر إزالة الشعر', lastAt: '', nextAt: '' },
+          { id: 'bleach', name: 'تشقير الوجه', lastAt: '', nextAt: '' },
+          { id: 'dental', name: 'طبيب الأسنان', lastAt: '', nextAt: '' }
+        ]
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const base = defaultState();
+        if (!raw) return base;
+        const parsed = JSON.parse(raw);
+        return {
+          ...base,
+          ...parsed,
+          goals: { ...base.goals, ...(parsed.goals || {}) },
+          therapy: { ...base.therapy, ...(parsed.therapy || {}) },
+          supplements: Array.isArray(parsed.supplements) ? parsed.supplements : base.supplements,
+          appointments: Array.isArray(parsed.appointments) ? parsed.appointments : base.appointments,
+          days: parsed.days || {}
+        };
+      } catch {
+        return defaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        showToast('تعذّر الحفظ المحلي في هذا المتصفح');
+      }
+    }
+
+    function toKey(d) {
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function getDay(key) {
+      if (!state.days[key]) {
+        state.days[key] = {
+          tasks: ['', '', ''],
+          tasksDone: [false, false, false],
+          religion: { adhkar: false, wird: false, mulk: false, baqarah: false },
+          skin: { sunscreen: false, nightCream: false, eyeCream: false, lashSerum: false, sidrOil: false, extraCare: '' },
+          work: { off: false, punctual: false, lateArrival: false, lateDeparture: false, patients: 0 },
+          money: { income: 0, expense: 0, saving: 0 },
+          health: {
+            waterLiters: 0,
+            waterCelebrated: false,
+            walkMode: 'time',
+            walkVal: 0,
+            walkCelebrated: false,
+            sleepHours: 7.5,
+            workout: false,
+            invisalignHours: 20
+          },
+          therapy: { ptDone: 0, ptNotes: '', otDone: 0, otNotes: '' },
+          journal: {
+            mood: 'ممتاز 😄',
+            text: '',
+            tomorrow: '',
+            gratitude: ['', '', ''],
+            stopDoing: ['', '', '']
+          }
+        };
+      }
+      const d = state.days[key];
+      d.tasks = Array.isArray(d.tasks) ? d.tasks : ['', '', ''];
+      d.tasksDone = Array.isArray(d.tasksDone) ? d.tasksDone : [false, false, false];
+      d.religion = { adhkar: false, wird: false, mulk: false, baqarah: false, ...(d.religion || {}) };
+      d.skin = { sunscreen: false, nightCream: false, eyeCream: false, lashSerum: false, sidrOil: false, extraCare: '', ...(d.skin || {}) };
+      d.work = { off: false, punctual: false, lateArrival: false, lateDeparture: false, patients: 0, ...(d.work || {}) };
+      d.money = { income: 0, expense: 0, saving: 0, ...(d.money || {}) };
+      d.health = { waterLiters: 0, waterCelebrated: false, walkMode: 'time', walkVal: 0, walkCelebrated: false, sleepHours: 7.5, workout: false, invisalignHours: 20, ...(d.health || {}) };
+      d.therapy = { ptDone: 0, ptNotes: '', otDone: 0, otNotes: '', ...(d.therapy || {}) };
+      d.journal = { mood: 'ممتاز 😄', text: '', tomorrow: '', gratitude: ['', '', ''], stopDoing: ['', '', ''], ...(d.journal || {}) };
+      return d;
+    }
+
+    let state = loadState();
+    let activeDate = new Date();
+    let activeTab = 'today';
+
+    function getAge(d) {
+      const birth = new Date(2003, 4, 7);
+      let age = d.getFullYear() - birth.getFullYear();
+      const m = d.getMonth() - birth.getMonth();
+      if (m < 0 || (m === 0 && d.getDate() < birth.getDate())) age--;
+      return age;
+    }
+
+    function isBirthday(d) {
+      return d.getMonth() === 4 && d.getDate() === 7;
+    }
+
+    function addPoints(delta) {
+      state.points = Math.max(0, (state.points || 0) + delta);
+    }
+
+    function computeCompletion(day, isFriday) {
+      let total = 0, done = 0;
+      const check = (v) => { total++; if (v) done++; };
+      check(day.religion.adhkar);
+      check(day.religion.wird);
+      check(day.religion.mulk);
+      check(day.religion.baqarah);
+      check(day.skin.sunscreen);
+      check(day.skin.nightCream);
+      check(day.skin.eyeCream);
+      check(day.skin.lashSerum);
+      if (isFriday) check(day.skin.sidrOil);
+      if (!day.work.off) check(day.work.punctual);
+      check(day.health.waterLiters >= 2);
+      check(day.health.workout);
+      check(day.health.invisalignHours >= 20);
+      check(day.health.sleepHours >= 7 && day.health.sleepHours <= 9);
+      return {
+        done,
+        total,
+        pct: total ? Math.round((done / total) * 100) : 0
+      };
+    }
+
+    function sleepRating(h) {
+      const age = getAge(activeDate);
+      if (h < 5) return { label: 'سيء 😴', cls: 'bad' };
+      if (h < 7) return { label: 'مقبول 🙂', cls: 'warn' };
+      if (h <= 9) return { label: `ممتاز (مثالي لعمر ${age} سنة) ✨`, cls: 'ok' };
+      return { label: 'جيد / نوم زائد 😌', cls: 'warn' };
+    }
+
+    function walkRating(mode, val) {
+      if (mode === 'steps') {
+        if (val < 4000) return { label: 'بداية خفيفة 👣', cls: 'warn' };
+        if (val < 7000) return { label: 'مقبول 🙂', cls: 'warn' };
+        if (val <= 10000) return { label: 'ممتاز (7–10 آلاف خطوة) ✨', cls: 'ok' };
+        return { label: 'بطلة! فوق المعدل 🔥', cls: 'ok' };
+      }
+      if (val < 15) return { label: 'بداية خفيفة ⏱️', cls: 'warn' };
+      if (val < 30) return { label: 'مقبول 🙂', cls: 'warn' };
+      if (val <= 60) return { label: 'ممتاز (30–60 دقيقة) ✨', cls: 'ok' };
+      return { label: 'بطلة! فوق المعدل 🔥', cls: 'ok' };
+    }
+
+    function invisalignRating(h) {
+      if (h < 16) return { label: 'يحتاج التزام أكثر ⚠️', cls: 'bad' };
+      if (h < 20) return { label: 'مقبول 🙂', cls: 'warn' };
+      if (h <= 22.5) return { label: 'ممتاز (20–22 ساعة) ✨', cls: 'ok' };
+      return { label: 'التزام خيالي 🔥', cls: 'ok' };
+    }
+
+    function daysElapsed(iso) {
+      if (!iso) return null;
+      const t = new Date(iso).getTime();
+      if (Number.isNaN(t)) return null;
+      return Math.floor((Date.now() - t) / 86400000);
+    }
+
+    function daysRemaining(iso) {
+      if (!iso) return null;
+      const t = new Date(iso).getTime();
+      if (Number.isNaN(t)) return null;
+      return Math.ceil((t - Date.now()) / 86400000);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderHeader() {
+      const hijri = new Intl.DateTimeFormat('ar-SA-u-ca-islamic', {
+        weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+      }).format(activeDate);
+      const greg = new Intl.DateTimeFormat('ar-SA-u-ca-gregory', {
+        weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+      }).format(activeDate);
+      document.getElementById('datesLabel').innerHTML = `
+        <div><strong>${hijri}</strong></div>
+        <div>${greg}</div>
+      `;
+      document.getElementById('pointsBadge').textContent = `★ ${state.points || 0} نقطة`;
+    }
+
+    function renderNav() {
+      const top = document.getElementById('topTabs');
+      top.innerHTML = TABS.map(t =>
+        `<button type="button" class="tab-btn ${activeTab === t.id ? 'active' : ''}" data-tab="${t.id}">${t.icon} ${t.label}</button>`
+      ).join('');
+      document.querySelectorAll('[data-tab]').forEach(el => {
+        el.onclick = () => {
+          activeTab = el.dataset.tab;
+          render();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+      });
+    }
+
+    function render() {
+      renderHeader();
+      renderNav();
+
+      const key = toKey(activeDate);
+      const day = getDay(key);
+      const isFriday = activeDate.getDay() === 5;
+      const comp = computeCompletion(day, isFriday);
+      const view = document.getElementById('appView');
+
+      const upcomingAlerts = state.appointments
+        .map(a => ({ ...a, rem: daysRemaining(a.nextAt) }))
+        .filter(a => a.rem !== null && a.rem >= 0 && a.rem <= 3);
+
+      if (activeTab === 'today') {
+        const bday = isBirthday(activeDate);
+        const age = getAge(activeDate);
+        view.innerHTML = `
+          ${bday ? `
+            <div class="ok-banner" style="background:linear-gradient(135deg,#fdf2f8,#fce7f3);border-color:#f9a8d4;color:#9d174d;text-align:center;font-size:14px;">
+              🎂🎉 <strong>كل عام وأنتِ بخير!</strong> عقبال سنوات كثيرة مليانة صحة ونجاح وسعادة يا صاحبة الـ ${age} سنة 🌸✨
+            </div>
+          ` : ''}
+          ${upcomingAlerts.length ? `
+            <div class="alert-box">
+              <div>🔔 <strong>تذكير المواعيد القادمة:</strong></div>
+              <div style="margin-top:4px;">
+                ${upcomingAlerts.map(a => {
+                  const when = a.rem === 0 ? 'اليوم!' : a.rem === 1 ? 'بكرة' : `باقي ${a.rem} أيام`;
+                  return `• ${escapeHtml(a.name)} — <strong>${when}</strong>`;
+                }).join('<br/>')}
+              </div>
+            </div>
+          ` : ''}
+
+          <section class="card">
+            <div class="ring-wrap">
+              <div class="ring" style="--pct:${comp.pct}">
+                <div class="ring-inner">
+                  <span>${comp.pct}%</span>
+                  <span style="font-size:10px;color:var(--muted);">${comp.done}/${comp.total}</span>
+                </div>
+              </div>
+              <div class="stack-sm" style="flex:1;">
+                <h2 class="section-title">إنجازك اليومي ✨</h2>
+                <div class="dates">كل خطوة صغيرة تقرّبك من أهدافك</div>
+                <div class="progress-bar"><div class="progress-fill" style="width:${comp.pct}%"></div></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="card stack-sm">
+            <h2 class="section-title">🎯 أهم 3 مهام اليوم</h2>
+            ${[0, 1, 2].map(i => `
+              <div class="row" style="flex-wrap:nowrap;">
+                <input type="checkbox" ${day.tasksDone[i] ? 'checked' : ''} data-task-chk="${i}" />
+                <input type="text" placeholder="المهمة رقم ${i + 1}..." value="${escapeHtml(day.tasks[i])}" data-task-txt="${i}" />
+              </div>
+            `).join('')}
+          </section>
+
+          <section class="card stack-sm">
+            <h2 class="section-title">🕌 ديني</h2>
+            <div class="grid2">
+              ${[
+                ['adhkar', 'الأذكار'],
+                ['wird', 'وردي من القرآن'],
+                ['mulk', 'سورة الملك'],
+                ['baqarah', 'سورة البقرة']
+              ].map(([k, lbl]) => `
+                <button type="button" class="check-btn ${day.religion[k] ? 'done' : ''}" data-rel="${k}">
+                  <span>${lbl}</span>
+                  <span class="check-circle">${day.religion[k] ? '✓' : ''}</span>
+                </button>
+              `).join('')}
+            </div>
+          </section>
+
+          <section class="card stack-sm">
+            <div class="row">
+              <h2 class="section-title">✨ بشرتي</h2>
+              ${isFriday ? '<span class="pill ok">🌿 روتين يوم الجمعة</span>' : ''}
+            </div>
+            <div class="grid2">
+              ${[
+                ['sunscreen', '☀️ واقي الشمس'],
+                ['nightCream', '🌙 كريم الليل'],
+                ['eyeCream', '👁️ كريم العين'],
+                ['lashSerum', '🌸 سيروم الرموش والحواجب']
+              ].map(([k, lbl]) => `
+                <button type="button" class="check-btn ${day.skin[k] ? 'done' : ''}" data-skin="${k}">
+                  <span>${lbl}</span>
+                  <span class="check-circle">${day.skin[k] ? '✓' : ''}</span>
+                </button>
+              `).join('')}
+            </div>
+            ${isFriday ? `
+              <button type="button" class="check-btn ${day.skin.sidrOil ? 'done' : ''}" data-skin="sidrOil" style="background:var(--ok-bg);border-color:#a7f3d0;">
+                <span>🌿 سدر وزيت (يوم الجمعة)</span>
+                <span class="check-circle">${day.skin.sidrOil ? '✓' : ''}</span>
+              </button>
+            ` : ''}
+            <div class="stack-sm" style="margin-top:2px;">
+              <label class="dates" for="extraCareInput">اهتمام إضافي (شعر / بشرة):</label>
+              <input type="text" id="extraCareInput" placeholder="مثال: ماسك، تقشير، أو سدر/زيت في غير يوم الجمعة..." value="${escapeHtml(day.skin.extraCare)}" />
+            </div>
+          </section>
+
+          <section class="card stack-sm">
+            <div class="row">
+              <h2 class="section-title">💼 شغلي</h2>
+              <button type="button" class="btn ${day.work.off ? 'btn-primary' : ''}" id="workOffBtn">
+                ${day.work.off ? '🏖️ أوف (مفعّل)' : 'أوف / إجازة'}
+              </button>
+            </div>
+            ${day.work.off ? `
+              <div class="glass-soft dates">يوم إجازة مفعّل — تم استبعاد الشغل من نسبة الإنجاز اليومي.</div>
+            ` : `
+              <div class="grid2 stack-mobile">
+                <button type="button" class="check-btn ${day.work.punctual ? 'done' : ''}" id="punctualBtn">
+                  <span>⏰ انضباط في الوقت</span>
+                  <span class="check-circle">${day.work.punctual ? '✓' : ''}</span>
+                </button>
+                <div class="row glass-soft" style="justify-content:center; padding:6px 10px;">
+                  <button type="button" class="btn" id="patMinus" style="min-height:34px;padding:4px 12px;">-</button>
+                  <strong style="font-size:13px;">المرضى: ${day.work.patients || 0}</strong>
+                  <button type="button" class="btn" id="patPlus" style="min-height:34px;padding:4px 12px;">+</button>
+                </div>
+              </div>
+              <div class="grid2 stack-mobile">
+                <button type="button" class="check-btn ${day.work.lateArrival ? 'done' : ''}" id="lateArrivalBtn">
+                  <span>⏳ تأخر في الحضور</span>
+                  <span class="check-circle">${day.work.lateArrival ? '✓' : ''}</span>
+                </button>
+                <button type="button" class="check-btn ${day.work.lateDeparture ? 'done' : ''}" id="lateDepartureBtn">
+                  <span>🌙 تأخر في الانصراف (وقت إضافي)</span>
+                  <span class="check-circle">${day.work.lateDeparture ? '✓' : ''}</span>
+                </button>
+              </div>
+            `}
+          </section>
+        `;
+      } else if (activeTab === 'health') {
+        const liters = Number(day.health.waterLiters) || 0;
+        const fillPct = Math.min(100, (liters / 2) * 100);
+        const extra = Math.max(0, +(liters - 2).toFixed(2));
+        const wr = walkRating(day.health.walkMode, day.health.walkVal);
+        const sr = sleepRating(day.health.sleepHours);
+        const ir = invisalignRating(day.health.invisalignHours);
+
+        view.innerHTML = `
+          <section class="card stack-sm">
+            <div class="row">
+              <h2 class="section-title">💧 شرب الماء</h2>
+              <span class="pill ${liters >= 2 ? 'ok' : ''}">${liters} / 2 لتر</span>
+            </div>
+            <div class="water-box">
+              <div class="water-glass"><div class="water-fill" style="height:${fillPct}%"></div></div>
+              <div class="stack-sm" style="flex:1;">
+                <div class="dates">تقدرين تزيدين فوق 2 لتر بدون حد أقصى!</div>
+                <div class="row" style="justify-content:flex-start;">
+                  <button type="button" class="btn btn-primary" id="waterAddCup">+ كوب (0.25)</button>
+                  <button type="button" class="btn" id="waterAddBottle">+ قارورة (0.5)</button>
+                  <button type="button" class="btn" id="waterReset">تصفير</button>
+                </div>
+              </div>
+            </div>
+            ${liters >= 2 ? `<div class="ok-banner">🎉 وصلتِ للهدف! ${extra > 0 ? `وزدتِ +${extra} لتر فوق 2 لتر 💪` : 'أحسنتِ يا بطلة!'}</div>` : ''}
+          </section>
+
+          <section class="card stack-sm">
+            <div class="label-row">
+              <h2 class="section-title">🚶‍♀️ المشي</h2>
+              <span class="pill ${wr.cls}">${wr.label}</span>
+            </div>
+            <div class="row" style="justify-content:flex-start;">
+              <button type="button" class="btn ${day.health.walkMode === 'time' ? 'btn-primary' : ''}" id="walkModeTime">الوقت (دقيقة)</button>
+              <button type="button" class="btn ${day.health.walkMode === 'steps' ? 'btn-primary' : ''}" id="walkModeSteps">الخطوات (خطوة)</button>
+            </div>
+            <input type="range" id="walkSlider" min="0" max="${day.health.walkMode === 'steps' ? 15000 : 120}" step="${day.health.walkMode === 'steps' ? 500 : 5}" value="${day.health.walkVal}" />
+            <div class="row dates">
+              <span><strong>${day.health.walkVal}</strong> ${day.health.walkMode === 'steps' ? 'خطوة' : 'دقيقة'}</span>
+              <span>المعدل المثالي: ${day.health.walkMode === 'steps' ? '7,000 – 10,000 خطوة' : '30 – 60 دقيقة'}</span>
+            </div>
+          </section>
+
+          <section class="card stack-sm">
+            <div class="label-row">
+              <h2 class="section-title">😴 ساعات النوم</h2>
+              <span class="pill ${sr.cls}">${sr.label}</span>
+            </div>
+            <input type="range" id="sleepSlider" min="0" max="12" step="0.5" value="${day.health.sleepHours}" />
+            <div class="row dates">
+              <span><strong>${day.health.sleepHours}</strong> ساعة</span>
+              <span>المثالي لعمر ${getAge(activeDate)} سنة: 7 – 9 ساعات</span>
+            </div>
+          </section>
+
+          <section class="card stack-sm">
+            <div class="label-row">
+              <h2 class="section-title">🦷 الإنفزلاين</h2>
+              <span class="pill ${ir.cls}">${ir.label}</span>
+            </div>
+            <input type="range" id="invSlider" min="0" max="24" step="0.5" value="${day.health.invisalignHours}" />
+            <div class="row dates">
+              <span><strong>${day.health.invisalignHours}</strong> ساعة</span>
+              <span>المعدل المثالي: 20 – 22 ساعة</span>
+            </div>
+          </section>
+
+          <section class="card stack-sm">
+            <button type="button" class="check-btn ${day.health.workout ? 'done' : ''}" id="workoutBtn">
+              <span>🏋️‍♀️ تمارين اليوم</span>
+              <span class="check-circle">${day.health.workout ? '✓' : ''}</span>
+            </button>
+          </section>
+
+          <section class="card stack-sm">
+            <h2 class="section-title">💊 المكملات الغذائية</h2>
+            ${state.supplements.map(s => `
+              <button type="button" class="check-btn ${s.done ? 'done' : ''}" data-supp="${escapeHtml(s.id)}">
+                <span>${escapeHtml(s.name)}</span>
+                <span class="check-circle">${s.done ? '✓' : ''}</span>
+              </button>
+            `).join('')}
+            <div class="row" style="flex-wrap:nowrap;">
+              <input type="text" id="newSuppInput" placeholder="أضيفي مكمل جديد..." />
+              <button type="button" class="btn btn-primary" id="addSuppBtn">إضافة</button>
+            </div>
+          </section>
+        `;
+      } else if (activeTab === 'money') {
+        const totalSaved = Object.values(state.days).reduce((acc, d) => acc + (Number(d?.money?.saving) || 0), 0);
+        const rem = Math.max(0, 30000 - totalSaved);
+        const savePct = Math.min(100, Math.round((totalSaved / 30000) * 100));
+        view.innerHTML = `
+          <section class="card stack-sm">
+            <div class="row">
+              <h2 class="section-title">💸 فلوسي — هدف 30,000 ر.س</h2>
+              <span class="pill ok">${savePct}%</span>
+            </div>
+            <div class="grid2 stack-mobile">
+              <div class="stack-sm">
+                <label class="dates" for="mIncome">دخل اليوم (ر.س)</label>
+                <input type="number" id="mIncome" value="${day.money.income || 0}" />
+              </div>
+              <div class="stack-sm">
+                <label class="dates" for="mExpense">مصروفات اليوم (ر.س)</label>
+                <input type="number" id="mExpense" value="${day.money.expense || 0}" />
+              </div>
+            </div>
+            <div class="stack-sm">
+              <label class="dates" for="mSaving">ادخار اليوم (ر.س)</label>
+              <input type="number" id="mSaving" value="${day.money.saving || 0}" />
+            </div>
+            <div class="glass-soft stack-sm" style="margin-top:4px;">
+              <div class="row dates">
+                <span>إجمالي المدخر: <strong>${totalSaved.toLocaleString()} ر.س</strong></span>
+                <span>المتبقي: <strong>${rem.toLocaleString()} ر.س</strong></span>
+              </div>
+              <div class="progress-bar"><div class="progress-fill" style="width:${savePct}%"></div></div>
+            </div>
+          </section>
+        `;
+      } else if (activeTab === 'therapy') {
+        view.innerHTML = `
+          <section class="card stack-sm">
+            <h2 class="section-title">🩺 العلاج الطبيعي</h2>
+            <div class="grid2">
+              <div class="stack-sm">
+                <label class="dates" for="ptCount">عدد التمارين الكلي</label>
+                <input type="number" id="ptCount" min="1" value="${state.therapy.ptCount}" />
+              </div>
+              <div class="stack-sm">
+                <label class="dates" for="ptDone">المنجز اليوم</label>
+                <input type="number" id="ptDone" min="0" value="${day.therapy.ptDone}" />
+              </div>
+            </div>
+            <textarea id="ptNotes" placeholder="ملاحظات العلاج الطبيعي...">${escapeHtml(day.therapy.ptNotes)}</textarea>
+          </section>
+
+          <section class="card stack-sm">
+            <h2 class="section-title">🖐️ العلاج الوظيفي</h2>
+            <div class="grid2">
+              <div class="stack-sm">
+                <label class="dates" for="otCount">عدد التمارين الكلي</label>
+                <input type="number" id="otCount" min="1" value="${state.therapy.otCount}" />
+              </div>
+              <div class="stack-sm">
+                <label class="dates" for="otDone">المنجز اليوم</label>
+                <input type="number" id="otDone" min="0" value="${day.therapy.otDone}" />
+              </div>
+            </div>
+            <textarea id="otNotes" placeholder="ملاحظات العلاج الوظيفي...">${escapeHtml(day.therapy.otNotes)}</textarea>
+          </section>
+        `;
+      } else if (activeTab === 'goals') {
+        const read = Number(state.goals.bookPageRead) || 0;
+        const total = Math.max(1, Number(state.goals.bookPageTotal) || 1);
+        const bookPct = Math.min(100, Math.round((read / total) * 100));
+        view.innerHTML = `
+          <section class="card stack-sm">
+            <div class="row">
+              <h2 class="section-title">📚 قراءة كتاب</h2>
+              <span class="pill ok">المجموع: ${state.goals.booksFinished || 0} كتاب</span>
+            </div>
+            <input type="text" id="bookTitle" placeholder="اسم الكتاب..." value="${escapeHtml(state.goals.bookTitle)}" />
+            <div class="grid2">
+              <div class="stack-sm">
+                <label class="dates" for="bookPageRead">الصفحة الحالية</label>
+                <input type="number" id="bookPageRead" min="0" value="${read}" />
+              </div>
+              <div class="stack-sm">
+                <label class="dates" for="bookPageTotal">إجمالي الصفحات</label>
+                <input type="number" id="bookPageTotal" min="1" value="${total}" />
+              </div>
+            </div>
+            <div class="row dates">
+              <span><strong>${read} / ${total}</strong> صفحة</span>
+              <strong>${bookPct}%</strong>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" style="width:${bookPct}%"></div></div>
+            <button type="button" class="btn btn-primary w-full" id="finishBookBtn">
+              ✅ أتممت قراءة الكتاب (+1 للمجموع)
+            </button>
+          </section>
+
+          <section class="card stack-sm">
+            <div class="row">
+              <h2 class="section-title">🇫🇷 تعلم فرنسي</h2>
+              <span class="pill">المجموع: ${state.goals.frTotal || 0}</span>
+            </div>
+            <div class="dates">كلمات اليوم: <strong>${state.goals.frToday || 0}</strong></div>
+            <div class="row" style="flex-wrap:nowrap;">
+              <input type="number" id="frInput" min="1" placeholder="اكتبي عدد الكلمات..." />
+              <button type="button" class="btn btn-primary" id="addFr">إضافة</button>
+            </div>
+          </section>
+
+          <section class="card stack-sm">
+            <div class="row">
+              <h2 class="section-title">🇬🇧 تعلم كلمات إنجليزي</h2>
+              <span class="pill">المجموع: ${state.goals.enTotal || 0}</span>
+            </div>
+            <div class="dates">كلمات اليوم: <strong>${state.goals.enToday || 0}</strong></div>
+            <div class="row" style="flex-wrap:nowrap;">
+              <input type="number" id="enInput" min="1" placeholder="اكتبي عدد الكلمات..." />
+              <button type="button" class="btn btn-primary" id="addEn">إضافة</button>
+            </div>
+          </section>
+        `;
+      } else if (activeTab === 'journal') {
+        const moods = ['ممتاز 😄', 'رايق 😊', 'عادي 🙂', 'متعب 😴', 'متوتر 😣'];
+        view.innerHTML = `
+          <section class="card stack-sm">
+            <div class="row">
+              <h2 class="section-title">🎙️ يومياتي ومزاجي</h2>
+              <button type="button" class="btn" id="voiceBtn">🎤 تسجيل صوتي</button>
+            </div>
+            <div class="row" style="justify-content:flex-start;">
+              ${moods.map(m => `<button type="button" class="tab-btn ${day.journal.mood === m ? 'active' : ''}" data-mood="${m}">${m}</button>`).join('')}
+            </div>
+            <textarea id="journalText" placeholder="اكتبي يومك هنا... (يفهم كل العادات تلقائياً بأي صيغة)">${escapeHtml(day.journal.text)}</textarea>
+            <div class="stack-sm">
+              <label class="dates" for="tomorrowPlan">خطة بكرة</label>
+              <input type="text" id="tomorrowPlan" placeholder="أهم شيء تسوينه بكرة..." value="${escapeHtml(day.journal.tomorrow)}" />
+            </div>
+            <div class="dates" style="margin-top:4px;"><strong>3 أمور ممتنة لها اليوم:</strong></div>
+            ${[0, 1, 2].map(i => `<input type="text" data-grat="${i}" placeholder="امتنان ${i + 1}..." value="${escapeHtml(day.journal.gratitude[i])}" />`).join('')}
+            <div class="dates" style="margin-top:4px;"><strong>3 أمور أتوقف عنها:</strong></div>
+            ${[0, 1, 2].map(i => `<input type="text" data-stop="${i}" placeholder="توقف ${i + 1}..." value="${escapeHtml(day.journal.stopDoing[i])}" />`).join('')}
+          </section>
+        `;
+      } else if (activeTab === 'appointments') {
+        view.innerHTML = `
+          <section class="card stack-sm">
+            <h2 class="section-title">➕ أضف موعد جديد</h2>
+            <div class="dates">يتفعل تذكير تلقائي بالصفحة الرئيسية قبل الموعد بـ 3 أيام 🫶</div>
+            <input type="text" id="newApptName" placeholder="اسم الموعد (مثلاً: موعد مناسبة، موعد مستشفى)" />
+            <div class="grid2 stack-mobile">
+              <div class="stack-sm">
+                <label class="dates" for="newApptNext">تاريخ الموعد القادم (للتذكير)</label>
+                <input type="datetime-local" id="newApptNext" />
+              </div>
+              <div class="stack-sm">
+                <label class="dates" for="newApptLast">تاريخ آخر موعد (اختياري)</label>
+                <input type="datetime-local" id="newApptLast" />
+              </div>
+            </div>
+            <button type="button" class="btn btn-primary w-full" id="addApptBtn">إضافة الموعد</button>
+          </section>
+
+          ${state.appointments.map(a => {
+            const elapsed = daysElapsed(a.lastAt);
+            const rem = daysRemaining(a.nextAt);
+            const isDefault = ['laser', 'bleach', 'dental'].includes(a.id);
+            return `
+              <section class="card stack-sm">
+                <div class="row">
+                  <strong style="font-size:15px;">${escapeHtml(a.name)}</strong>
+                  ${!isDefault ? `<button type="button" class="btn btn-danger" data-del-appt="${escapeHtml(a.id)}">حذف</button>` : ''}
+                </div>
+
+                <div class="glass-soft stack-sm">
+                  <div class="label-row">
+                    <label class="dates">تاريخ آخر موعد ووقته</label>
+                    <span class="pill">${elapsed !== null && elapsed >= 0 ? `مضى ${elapsed} يوم` : 'لم يُحدد'}</span>
+                  </div>
+                  <input type="datetime-local" data-appt-last="${escapeHtml(a.id)}" value="${escapeHtml(a.lastAt)}" />
+                </div>
+
+                <div class="glass-soft stack-sm">
+                  <div class="label-row">
+                    <label class="dates">تاريخ الموعد القادم ووقته</label>
+                    <span class="pill ${rem !== null && rem >= 0 && rem <= 3 ? 'warn' : ''}">${rem === null ? 'لم يُحدد' : rem === 0 ? 'اليوم!' : rem > 0 ? `باقي ${rem} يوم` : 'انتهى الموعد'}</span>
+                  </div>
+                  <input type="datetime-local" data-appt-next="${escapeHtml(a.id)}" value="${escapeHtml(a.nextAt)}" />
+                </div>
+              </section>
+            `;
+          }).join('')}
+        `;
+      } else {
+        const keys = Object.keys(state.days).sort();
+        view.innerHTML = `
+          <section class="card stack-sm">
+            <h2 class="section-title">📊 المراجعة والنسخ الاحتياطي</h2>
+            <div class="glass-soft grid2">
+              <div class="stack-sm" style="text-align:center;">
+                <span class="dates">الأيام المسجلة</span>
+                <strong style="font-size:20px;color:var(--pink-dark);">${keys.length}</strong>
+              </div>
+              <div class="stack-sm" style="text-align:center;">
+                <span class="dates">مجموع النقاط</span>
+                <strong style="font-size:20px;color:var(--pink-dark);">★ ${state.points || 0}</strong>
+              </div>
+            </div>
+            <div class="dates">البيانات محفوظة محليًا في المتصفح تحت المفتاح <strong>${STORAGE_KEY}</strong>. استخدمي التصدير والاستيراد لنقلها بين أجهزتك.</div>
+            <div class="grid2">
+              <button type="button" class="btn btn-primary w-full" id="exportBtn">📥 تصدير JSON</button>
+              <label class="btn w-full" style="cursor:pointer;">
+                📤 استيراد JSON
+                <input type="file" id="importFile" accept="application/json" style="display:none;" />
+              </label>
+            </div>
+          </section>
+        `;
+      }
+
+      bindEvents(day, key);
+    }
+
+    function bindEvents(day, key) {
+      document.querySelectorAll('[data-rel]').forEach(b => {
+        b.onclick = () => {
+          const k = b.dataset.rel;
+          day.religion[k] = !day.religion[k];
+          addPoints(day.religion[k] ? 5 : -5);
+          saveState(); render();
+        };
+      });
+
+      document.querySelectorAll('[data-skin]').forEach(b => {
+        b.onclick = () => {
+          const k = b.dataset.skin;
+          day.skin[k] = !day.skin[k];
+          addPoints(day.skin[k] ? 5 : -5);
+          saveState(); render();
+        };
+      });
+
+      document.querySelectorAll('[data-task-chk]').forEach(c => {
+        c.onchange = () => {
+          const i = +c.dataset.taskChk;
+          day.tasksDone[i] = c.checked;
+          addPoints(c.checked ? 5 : -5);
+          saveState(); render();
+        };
+      });
+      document.querySelectorAll('[data-task-txt]').forEach(inp => {
+        inp.oninput = () => {
+          day.tasks[+inp.dataset.taskTxt] = inp.value;
+          saveState();
+        };
+      });
+
+      const extraCare = document.getElementById('extraCareInput');
+      if (extraCare) extraCare.oninput = () => { day.skin.extraCare = extraCare.value; saveState(); };
+
+      const workOff = document.getElementById('workOffBtn');
+      if (workOff) workOff.onclick = () => { day.work.off = !day.work.off; saveState(); render(); };
+      const punctual = document.getElementById('punctualBtn');
+      if (punctual) punctual.onclick = () => {
+        day.work.punctual = !day.work.punctual;
+        addPoints(day.work.punctual ? 5 : -5);
+        saveState(); render();
+      };
+      const lateArrival = document.getElementById('lateArrivalBtn');
+      if (lateArrival) lateArrival.onclick = () => {
+        day.work.lateArrival = !day.work.lateArrival;
+        saveState(); render();
+      };
+      const lateDeparture = document.getElementById('lateDepartureBtn');
+      if (lateDeparture) lateDeparture.onclick = () => {
+        day.work.lateDeparture = !day.work.lateDeparture;
+        saveState(); render();
+      };
+      const patMinus = document.getElementById('patMinus');
+      if (patMinus) patMinus.onclick = () => { day.work.patients = Math.max(0, (day.work.patients || 0) - 1); saveState(); render(); };
+      const patPlus = document.getElementById('patPlus');
+      if (patPlus) patPlus.onclick = () => { day.work.patients = (day.work.patients || 0) + 1; saveState(); render(); };
+
+      const wCup = document.getElementById('waterAddCup');
+      if (wCup) wCup.onclick = () => {
+        day.health.waterLiters = +((Number(day.health.waterLiters) || 0) + 0.25).toFixed(2);
+        addPoints(3);
+        if (day.health.waterLiters >= 2 && !day.health.waterCelebrated) {
+          day.health.waterCelebrated = true;
+          launchConfetti();
+          showToast('🎉 مبروك! وصلتِ لهدف الماء (2 لتر)');
+        }
+        saveState(); render();
+      };
+      const wBot = document.getElementById('waterAddBottle');
+      if (wBot) wBot.onclick = () => {
+        day.health.waterLiters = +((Number(day.health.waterLiters) || 0) + 0.5).toFixed(2);
+        addPoints(5);
+        if (day.health.waterLiters >= 2 && !day.health.waterCelebrated) {
+          day.health.waterCelebrated = true;
+          launchConfetti();
+          showToast('🎉 مبروك! وصلتِ لهدف الماء (2 لتر)');
+        }
+        saveState(); render();
+      };
+      const wRst = document.getElementById('waterReset');
+      if (wRst) wRst.onclick = () => {
+        day.health.waterLiters = 0;
+        day.health.waterCelebrated = false;
+        saveState(); render();
+      };
+
+      const wmT = document.getElementById('walkModeTime');
+      if (wmT) wmT.onclick = () => { day.health.walkMode = 'time'; day.health.walkVal = 0; day.health.walkCelebrated = false; saveState(); render(); };
+      const wmS = document.getElementById('walkModeSteps');
+      if (wmS) wmS.onclick = () => { day.health.walkMode = 'steps'; day.health.walkVal = 0; day.health.walkCelebrated = false; saveState(); render(); };
+      const wSl = document.getElementById('walkSlider');
+      if (wSl) wSl.oninput = () => {
+        day.health.walkVal = +wSl.value;
+        const goalHit = (day.health.walkMode === 'steps' && day.health.walkVal >= 7000) || (day.health.walkMode === 'time' && day.health.walkVal >= 30);
+        if (goalHit && !day.health.walkCelebrated) {
+          day.health.walkCelebrated = true;
+          launchConfetti();
+          showToast('🎉 أحسنتِ! وصلتِ للمعدل المثالي للمشي');
+        }
+        saveState(); render();
+      };
+
+      const sSl = document.getElementById('sleepSlider');
+      if (sSl) sSl.oninput = () => { day.health.sleepHours = +sSl.value; saveState(); render(); };
+      const iSl = document.getElementById('invSlider');
+      if (iSl) iSl.oninput = () => { day.health.invisalignHours = +iSl.value; saveState(); render(); };
+      const wo = document.getElementById('workoutBtn');
+      if (wo) wo.onclick = () => {
+        day.health.workout = !day.health.workout;
+        addPoints(day.health.workout ? 5 : -5);
+        saveState(); render();
+      };
+
+      document.querySelectorAll('[data-supp]').forEach(b => {
+        b.onclick = () => {
+          const item = state.supplements.find(x => x.id === b.dataset.supp);
+          if (item) { item.done = !item.done; addPoints(item.done ? 3 : -3); saveState(); render(); }
+        };
+      });
+      const addSuppBtn = document.getElementById('addSuppBtn');
+      if (addSuppBtn) addSuppBtn.onclick = () => {
+        const inp = document.getElementById('newSuppInput');
+        const val = inp ? inp.value.trim() : '';
+        if (!val) return;
+        state.supplements.push({ id: String(Date.now()), name: val, done: false });
+        saveState(); render();
+      };
+
+      ['mIncome', 'mExpense', 'mSaving'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.onchange = () => {
+          day.money.income = +document.getElementById('mIncome').value || 0;
+          day.money.expense = +document.getElementById('mExpense').value || 0;
+          day.money.saving = +document.getElementById('mSaving').value || 0;
+          saveState(); render();
+        };
+      });
+
+      ['ptCount', 'otCount'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.onchange = () => {
+          state.therapy[id] = Math.max(1, +el.value || 1);
+          saveState(); render();
+        };
+      });
+      const ptDone = document.getElementById('ptDone');
+      if (ptDone) ptDone.oninput = () => { day.therapy.ptDone = +ptDone.value || 0; saveState(); };
+      const otDone = document.getElementById('otDone');
+      if (otDone) otDone.oninput = () => { day.therapy.otDone = +otDone.value || 0; saveState(); };
+      const ptNotes = document.getElementById('ptNotes');
+      if (ptNotes) ptNotes.oninput = () => { day.therapy.ptNotes = ptNotes.value; saveState(); };
+      const otNotes = document.getElementById('otNotes');
+      if (otNotes) otNotes.oninput = () => { day.therapy.otNotes = otNotes.value; saveState(); };
+
+      const bookTitle = document.getElementById('bookTitle');
+      if (bookTitle) bookTitle.oninput = () => { state.goals.bookTitle = bookTitle.value; saveState(); };
+      const bookPageRead = document.getElementById('bookPageRead');
+      if (bookPageRead) bookPageRead.onchange = () => { state.goals.bookPageRead = Math.max(0, +bookPageRead.value || 0); saveState(); render(); };
+      const bookPageTotal = document.getElementById('bookPageTotal');
+      if (bookPageTotal) bookPageTotal.onchange = () => { state.goals.bookPageTotal = Math.max(1, +bookPageTotal.value || 1); saveState(); render(); };
+      const finishBookBtn = document.getElementById('finishBookBtn');
+      if (finishBookBtn) finishBookBtn.onclick = () => {
+        state.goals.booksFinished = (state.goals.booksFinished || 0) + 1;
+        state.goals.bookTitle = '';
+        state.goals.bookPageRead = 0;
+        addPoints(20);
+        launchConfetti();
+        showToast('📚 مبروك إنهاء الكتاب! +20 نقطة');
+        saveState(); render();
+      };
+
+      const addFr = document.getElementById('addFr');
+      if (addFr) addFr.onclick = () => {
+        const inp = document.getElementById('frInput');
+        const val = parseInt(inp ? inp.value : '', 10);
+        if (!val || val <= 0) { showToast('اكتبي عدد الكلمات أولاً'); return; }
+        state.goals.frToday = (state.goals.frToday || 0) + val;
+        state.goals.frTotal = (state.goals.frTotal || 0) + val;
+        addPoints(5);
+        showToast(`🇫🇷 تمت إضافة ${val} كلمة فرنسية`);
+        saveState(); render();
+      };
+      const addEn = document.getElementById('addEn');
+      if (addEn) addEn.onclick = () => {
+        const inp = document.getElementById('enInput');
+        const val = parseInt(inp ? inp.value : '', 10);
+        if (!val || val <= 0) { showToast('اكتبي عدد الكلمات أولاً'); return; }
+        state.goals.enToday = (state.goals.enToday || 0) + val;
+        state.goals.enTotal = (state.goals.enTotal || 0) + val;
+        addPoints(5);
+        showToast(`🇬🇧 تمت إضافة ${val} كلمة إنجليزية`);
+        saveState(); render();
+      };
+
+      document.querySelectorAll('[data-mood]').forEach(b => {
+        b.onclick = () => { day.journal.mood = b.dataset.mood; saveState(); render(); };
+      });
+      const jTxt = document.getElementById('journalText');
+      if (jTxt) jTxt.oninput = () => {
+        const raw = jTxt.value;
+        day.journal.text = raw;
+        const val = raw.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+
+        if (/انفزلاين|انفز|تقويم/.test(val)) {
+          const invMatch = val.match(/(\d+(?:\.\d+)?)\s*(?:ساعة|ساعات|ساعه)?/);
+          if (invMatch) {
+            const h = parseFloat(invMatch[1]);
+            if (h > 0 && h <= 24) day.health.invisalignHours = h;
+          } else {
+            day.health.invisalignHours = 22;
+          }
+        }
+
+        if (/(كل|كامل)\s*(روتين|بشرتي|البشرة)|خلصت\s*(روتين|بشرتي)|سويت\s*(كل|روتين)\s*بشرتي/.test(val)) {
+          day.skin.sunscreen = true;
+          day.skin.nightCream = true;
+          day.skin.eyeCream = true;
+          day.skin.lashSerum = true;
+        }
+        if (/واقي\s*(شمس|الشمس)/.test(val)) day.skin.sunscreen = true;
+        if (/كريم\s*(ليل|الليل)/.test(val)) day.skin.nightCream = true;
+        if (/كريم\s*(عين|العين)/.test(val)) day.skin.eyeCream = true;
+        if (/سيروم|رموش|حواجب/.test(val)) day.skin.lashSerum = true;
+        if (/سدر|زيت/.test(val)) day.skin.sidrOil = true;
+
+        if (/علاج\s*طبيعي/.test(val)) {
+          if (/خلصت|كملت|تماريني|كل/.test(val)) {
+            day.therapy.ptDone = Math.max(day.therapy.ptDone || 0, state.therapy.ptCount || 9);
+          } else {
+            const ptM = val.match(/علاج\s*طبيعي.*?(\d+)/);
+            if (ptM) day.therapy.ptDone = Math.max(day.therapy.ptDone || 0, parseInt(ptM[1], 10));
+          }
+        }
+        if (/علاج\s*وظيفي|وظيفي/.test(val)) {
+          if (/خلصت|كملت|تماريني|كل/.test(val)) {
+            day.therapy.otDone = Math.max(day.therapy.otDone || 0, state.therapy.otCount || 5);
+          } else {
+            const otM = val.match(/وظيفي.*?(\d+)/);
+            if (otM) day.therapy.otDone = Math.max(day.therapy.otDone || 0, parseInt(otM[1], 10));
+          }
+        }
+
+        if (/مشيت|مشي|تماريني|تمرنت|رياضة|جيم|نادي/.test(val)) {
+          day.health.workout = true;
+          if (/نص\s*ساعة|نصف\s*ساعة|نص\s*ساعه/.test(val)) {
+            day.health.walkMode = 'time';
+            day.health.walkVal = Math.max(day.health.walkVal || 0, 30);
+          } else if (/ساعة|ساعه/.test(val) && !/انفز/.test(val) && !/نمت|نوم/.test(val)) {
+            day.health.walkMode = 'time';
+            day.health.walkVal = Math.max(day.health.walkVal || 0, 60);
+          } else {
+            const minMatch = val.match(/(\d+)\s*دقيق/);
+            const stepMatch = val.match(/(\d+)\s*خطو/);
+            if (stepMatch) {
+              day.health.walkMode = 'steps';
+              day.health.walkVal = Math.max(day.health.walkVal || 0, parseInt(stepMatch[1], 10));
+            } else if (minMatch) {
+              day.health.walkMode = 'time';
+              day.health.walkVal = Math.max(day.health.walkVal || 0, parseInt(minMatch[1], 10));
+            }
+          }
+        }
+
+        if (/موية|ماء|مويه/.test(val)) {
+          if (/لترين/.test(val)) {
+            day.health.waterLiters = Math.max(day.health.waterLiters || 0, 2);
+          } else {
+            const lMatch = val.match(/(\d+(?:\.\d+)?)\s*لتر/);
+            if (lMatch) {
+              day.health.waterLiters = Math.max(day.health.waterLiters || 0, parseFloat(lMatch[1]));
+            } else if (/لتر/.test(val)) {
+              day.health.waterLiters = Math.max(day.health.waterLiters || 0, 1);
+            } else if ((day.health.waterLiters || 0) < 0.25) {
+              day.health.waterLiters = 0.25;
+            }
+          }
+        }
+
+        if (/نمت|نوم/.test(val)) {
+          const sleepMatch = val.match(/(?:نمت|نوم)\s*(?:تقريبا\s*)?(\d+(?:\.\d+)?)\s*(?:ساعة|ساعات|ساعه)?/);
+          if (sleepMatch) {
+            const sh = parseFloat(sleepMatch[1]);
+            if (sh > 0 && sh <= 12) day.health.sleepHours = sh;
+          }
+        }
+
+        if (/اذكار|أذكار/.test(val)) day.religion.adhkar = true;
+        if (/قرآن|قران|وردي/.test(val)) day.religion.wird = true;
+        if (/سورة\s*الملك|الملك/.test(val)) day.religion.mulk = true;
+        if (/سورة\s*البقرة|البقرة/.test(val)) day.religion.baqarah = true;
+
+        if (/أوف|اوف|إجازة|اجازة/.test(val)) day.work.off = true;
+        if (/داومت\s*بدري|انضبطت\s*بالوقت|وصلت\s*على\s*الوقت/.test(val)) day.work.punctual = true;
+        const patMatch = val.match(/(\d+)\s*(?:مريض|مرضى|مريضة)/);
+        if (patMatch) day.work.patients = Math.max(day.work.patients || 0, parseInt(patMatch[1], 10));
+
+        saveState();
+      };
+      const tPlan = document.getElementById('tomorrowPlan');
+      if (tPlan) tPlan.oninput = () => { day.journal.tomorrow = tPlan.value; saveState(); };
+      document.querySelectorAll('[data-grat]').forEach(i => i.oninput = () => { day.journal.gratitude[+i.dataset.grat] = i.value; saveState(); });
+      document.querySelectorAll('[data-stop]').forEach(i => i.oninput = () => { day.journal.stopDoing[+i.dataset.stop] = i.value; saveState(); });
+
+      const vBtn = document.getElementById('voiceBtn');
+      if (vBtn) vBtn.onclick = () => {
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SR) {
+          showToast('التسجيل الصوتي غير مدعوم هنا، يمكنكِ استخدام مايك الكيبورد 🎙️');
+          return;
+        }
+        try {
+          const rec = new SR();
+          rec.lang = 'ar-SA';
+          rec.onresult = (e) => {
+            const spoken = e.results[0][0].transcript;
+            day.journal.text = (day.journal.text ? day.journal.text + ' ' : '') + spoken;
+            saveState(); render();
+          };
+          rec.onerror = () => {
+            showToast('تعذّر التسجيل الصوتي، تأكدي من صلاحية الميكروفون أو استخدمي مايك الكيبورد');
+          };
+          rec.start();
+          showToast('🎤 تحدثي الآن...');
+        } catch {
+          showToast('تعذّر تشغيل الميكروفون، يمكنكِ استخدام مايك الكيبورد 🎙️');
+        }
+      };
+
+      const addAppt = document.getElementById('addApptBtn');
+      if (addAppt) addAppt.onclick = () => {
+        const name = document.getElementById('newApptName').value.trim();
+        const nextAt = document.getElementById('newApptNext').value;
+        const lastAt = document.getElementById('newApptLast').value;
+        if (!name) { showToast('اكتبي اسم الموعد أولاً'); return; }
+        state.appointments.push({ id: String(Date.now()), name, lastAt, nextAt });
+        showToast('✅ تمت إضافة الموعد');
+        saveState(); render();
+      };
+
+      document.querySelectorAll('[data-del-appt]').forEach(b => {
+        b.onclick = () => {
+          state.appointments = state.appointments.filter(a => a.id !== b.dataset.delAppt);
+          saveState(); render();
+        };
+      });
+      document.querySelectorAll('[data-appt-last]').forEach(i => {
+        i.onchange = () => {
+          const a = state.appointments.find(x => x.id === i.dataset.apptLast);
+          if (a) { a.lastAt = i.value; saveState(); render(); }
+        };
+      });
+      document.querySelectorAll('[data-appt-next]').forEach(i => {
+        i.onchange = () => {
+          const a = state.appointments.find(x => x.id === i.dataset.apptNext);
+          if (a) { a.nextAt = i.value; saveState(); render(); }
+        };
+      });
+
+      const exp = document.getElementById('exportBtn');
+      if (exp) exp.onclick = () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `planner-2027-backup-${key}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('✅ تم تصدير النسخة الاحتياطية');
+      };
+
+      const imp = document.getElementById('importFile');
+      if (imp) imp.onchange = (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(reader.result);
+            state = { ...defaultState(), ...parsed };
+            saveState(); render();
+            showToast('✅ تم استيراد النسخة الاحتياطية');
+          } catch {
+            showToast('ملف النسخة الاحتياطية غير صالح');
+          }
+        };
+        reader.readAsText(file);
+      };
+    }
+
+    document.getElementById('prevDay').onclick = () => {
+      activeDate = new Date(activeDate.getFullYear(), activeDate.getMonth(), activeDate.getDate() - 1);
+      render();
+    };
+    document.getElementById('nextDay').onclick = () => {
+      activeDate = new Date(activeDate.getFullYear(), activeDate.getMonth(), activeDate.getDate() + 1);
+      render();
+    };
+    document.getElementById('todayBtn').onclick = () => {
+      activeDate = new Date();
+      render();
+    };
+
+    render();
+  </script>
+</body>
+</html>
